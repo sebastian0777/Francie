@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F6F0E5">
+  <meta name="description" content="FRANCIÉ — perfumería de autor. Explora familias olfativas y encuentra tu esencia.">
+  <title>FRANCIÉ — El arte de encontrar tu esencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="catalog-data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="FRANCIÉ, inicio">FRANCIÉ<span>®</span></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="#historia">La esencia</a><a href="#explorador">Perfumes</a><a href="#finder">Descúbrete</a></nav>
+    <button class="bag-link" id="cart-open" type="button" aria-label="Abrir carrito">Bolsa <span class="bag-count">0</span></button>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-ornament botanical botanical-one" aria-hidden="true"><svg viewBox="0 0 220 350"><path d="M15 330C100 250 85 130 200 18M64 267c-4-52-34-71-51-73 1 29 13 53 51 73Zm24-55c-2-45-27-61-44-64 0 27 13 48 44 64Zm29-62c-1-40 26-61 46-62-1 30-16 50-46 62Zm25-55c-1-37 24-59 42-63 1 27-12 50-42 63Z"/></svg></div>
+      <div class="hero-copy"><h1 class="hero-title"><span class="mask-line"><span>El arte de</span></span><span class="mask-line"><em>encontrar</em></span><span class="mask-line">tu esencia.</span></h1><p class="hero-subtitle">Una búsqueda íntima entre notas, recuerdos y piel.</p><button class="button button-primary start-discovery" id="start-discovery" type="button">Empieza ahora <span>↗</span></button></div>
+      <div class="hero-product" id="hero-product" aria-label="Perfume destacado del día"><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-glow"></div><button class="hero-perfume-button" id="hero-product-open" type="button" aria-label="Conocer perfume destacado"><span class="hero-season-label">SELECCIÓN DEL DÍA</span><img class="hero-perfume-image" id="hero-perfume-image" alt="" decoding="async"><span class="hero-perfume-name" id="hero-perfume-name"></span><span class="hero-perfume-brand" id="hero-perfume-brand"></span><span class="hero-discover">Descubrir fragancia <i>↗</i></span></button></div>
+      <div class="hero-footer"><a class="scroll-cue" href="#historia" aria-label="Deslizar para descubrir"><i></i></a></div>
+    </section>
+
+    <section class="manifesto" id="historia">
+      <p class="kicker reveal">UN PERFUME ES UNA FORMA DE VOLVER</p><h2 class="manifesto-title reveal">Hay aromas que<br>se quedan <em>contigo.</em></h2>
+      <div class="story-layout">
+        <div class="story-copy">
+          <article class="story-step is-current" data-story="0"><p>Una primera nota abre la puerta.</p></article>
+          <article class="story-step" data-story="1"><p>Una mezcla que encuentra su lugar en la piel.</p></article>
+          <article class="story-step" data-story="2"><p>Elige el tamaño que acompaña tu ritual.</p></article>
+        </div>
+        <div class="story-visual"><div class="story-photo-placeholder"><span class="placeholder-star">✳</span><img class="story-perfume-image" id="story-perfume-image" alt="" loading="lazy" decoding="async"><b id="story-product-name">Perfume de temporada</b><span id="story-photo-status">FRANCIÉ · PERFUMERÍA DE AUTOR</span></div><div class="story-decoration">F<br><i>—</i><br>É</div></div>
+      </div>
+    </section>
+
+    <section class="explorer" id="explorador">
+      <div class="section-heading"><h2 class="reveal">La colección<br><em>FRANCIÉ.</em></h2></div>
+      <div class="catalog-status" aria-live="polite"><span id="result-count">233</span><span id="catalog-context">COLECCIÓN COMPLETA</span></div>
+      <div class="product-grid" id="fragancias" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>✳</span><h3>No hay coincidencias con los datos disponibles.</h3><p>Prueba otra combinación o limpia los filtros.</p></div>
+    </section>
+
+    <dialog class="finder-dialog" id="finder-dialog" aria-labelledby="finder-title">
+      <button class="finder-close" id="finder-close" type="button" aria-label="Cerrar formulario">×</button>
+      <section class="finder" id="finder">
+        <div class="finder-intro"><p class="kicker">UN MOMENTO PARA TI</p><h2 id="finder-title">Tu esencia,<br><em>tu historia.</em></h2><p>Unas preguntas. Una selección basada en las notas y precios disponibles en el catálogo.</p></div>
+        <div class="finder-panel" id="finder-panel" aria-live="polite"><div class="finder-progress"><span id="finder-step-label">PASO 01 / 06</span><i><b id="finder-progress-fill"></b></i></div><div id="finder-question"></div><div class="finder-actions"><button id="finder-back" type="button" aria-label="Pregunta anterior" disabled>←</button></div></div>
+      </section>
+    </dialog>
+
+    <dialog class="product-detail-dialog" id="product-detail-dialog" aria-labelledby="product-detail-title">
+      <button class="product-detail-close" id="product-detail-close" type="button" aria-label="Cerrar detalle">×</button>
+      <div class="product-detail-layout"><div class="product-detail-visual" id="product-detail-visual"></div><div class="product-detail-copy"><p class="kicker" id="product-detail-category"></p><h2 id="product-detail-title"></h2><p class="product-detail-notes" id="product-detail-notes"></p><div class="detail-sizes" id="detail-sizes" role="group" aria-label="Tamaños disponibles"></div><p class="product-detail-price" id="product-detail-price"></p><button class="button button-primary" id="product-detail-add" type="button">Añadir al carrito <span>＋</span></button><button class="detail-catalog-link" id="product-detail-catalog" type="button">Ver en el catálogo ↗</button></div></div>
+    </dialog>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">×</button>
+      <div class="cart-heading"><p class="kicker">FRANCIÉ · TU SELECCIÓN</p><h2 id="cart-title">Tu <em>bolsa.</em></h2><p id="cart-summary">Tus fragancias, listas para acompañarte.</p></div>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <div class="cart-footer"><div class="cart-total"><span>Total estimado</span><strong id="cart-total">$ 0</strong></div><p class="cart-note">La disponibilidad y el envío se confirman por WhatsApp.</p><button class="button button-primary cart-checkout" id="cart-checkout" type="button">Enviar pedido por WhatsApp <span>↗</span></button></div>
+    </dialog>
+
+    <dialog class="order-success-dialog" id="order-success-dialog" aria-labelledby="order-success-title">
+      <button class="order-success-close" type="button" data-order-success-close aria-label="Cerrar celebración">×</button>
+      <div class="success-orbit success-orbit-one" aria-hidden="true"></div><div class="success-orbit success-orbit-two" aria-hidden="true"></div>
+      <div class="success-confetti" aria-hidden="true"><i>✳</i><i>✧</i><i>✳</i><i>✧</i><i>✳</i><i>✧</i></div>
+      <div class="success-check" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="m18 33 9 9 20-22"/></svg></div>
+      <p class="success-kicker">FRANCIÉ · UN NUEVO RITUAL</p>
+      <h2 id="order-success-title">¡Felicidades por tu<br><em>nueva forma de vibrar!</em></h2>
+      <p class="success-message">Tu pedido ya está preparado en WhatsApp. Revísalo y envíalo para confirmar disponibilidad y entrega.</p>
+      <p class="success-order-total">Total estimado <strong id="order-success-total"></strong></p>
+      <button class="success-whatsapp-button" id="order-success-whatsapp" type="button">Volver a WhatsApp <span>↗</span></button>
+      <button class="success-return-button" type="button" data-order-success-close>Seguir explorando</button>
+    </dialog>
+
+    <section class="closing"><p class="kicker">FRANCIÉ · PERFUMERÍA DE AUTOR</p><h2>Lo que permanece<br><em>es tuyo.</em></h2><a class="button button-primary" href="#inicio">Volver al inicio <span>↑</span></a></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#inicio">FRANCIÉ<span>®</span></a><span>EL ARTE DE ENCONTRAR TU ESENCIA</span><span>© FRANCIÉ 2026</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
+
+
+
+
+
