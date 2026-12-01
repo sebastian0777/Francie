@@ -171,6 +171,68 @@
 @media(max-width:620px){.hero-perfume-image{width:49%;height:60%}.hero-glow{width:min(73vw,340px)}.hero-season-label{font-size:9px}.hero-perfume-name{font-size:31px}.cart-dialog{padding-top:34px}.cart-item{grid-template-columns:70px 1fr auto;gap:11px}.cart-item-image{height:96px}.cart-item-copy h3{font-size:20px}.cart-line-total{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.hero-perfume-image,.hero-orbit,.cart-dialog[open],.cart-item,.hero-perfume-button{animation:none!important;transition:none!important;transform:none!important}}
 
+/* Recomendaciones y ficha de producto optimizadas para pantallas táctiles. */
+.recommendation-heading{max-width:760px;margin:0 auto 32px;text-align:center}
+.recommendation-heading .kicker{display:block;margin-bottom:10px}
+.recommendation-heading h3{margin:0;font:400 clamp(38px,6vw,68px)/.98 var(--serif);letter-spacing:-.045em}
+.recommendation-heading h3 em{color:var(--butter);font-weight:400}
+.recommendation-heading>p{margin:12px auto 0;color:#d6c6ae;max-width:440px;font-size:14px}
+.product-detail-personal{margin:0 0 22px;padding:15px 16px;background:#f2dfaf66;border-left:2px solid var(--burgundy)}
+.product-detail-personal[hidden]{display:none}
+.product-detail-personal>span{font-size:9px;font-weight:600;letter-spacing:.16em;color:var(--burgundy)}
+.product-detail-personal p{margin:6px 0 8px;font:400 16px/1.4 var(--serif)}
+.product-detail-profile{color:#765e52;font-size:11px;line-height:1.5}
+.detail-sizes button,.cinematic-actions button{min-height:44px}
+.product-detail-copy{min-width:0}
+.product-detail-brand{margin:-3px 0 13px;color:#765e52;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.product-detail-brand[hidden]{display:none}
+.product-detail-notes{overflow-wrap:anywhere}
+#product-detail-add{width:100%;justify-content:space-between;min-height:54px}
+.detail-catalog-link{min-height:44px;display:flex;align-items:center;width:max-content}
+@media(max-width:760px){
+  .finder-dialog.is-complete{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overscroll-behavior:contain}
+  .finder-dialog.is-complete .finder{padding:58px 16px 24px}
+  .recommendation-heading{margin:0 auto 22px;text-align:left}
+  .recommendation-heading h3{font-size:clamp(40px,12vw,58px)}
+  .recommendation-heading>p{margin:8px 0 0;font-size:13px}
+  .cinematic-results{gap:15px}
+  .cinematic-card{display:grid;grid-template-columns:minmax(0,1fr);border:0;border-bottom:1px solid var(--sand);background:var(--ivory)}
+  .cinematic-visual{height:clamp(205px,34vh,285px);min-height:0}
+  .cinematic-visual:before{width:62%}
+  .cinematic-product-image{width:30%;height:72%}
+  .cinematic-copy{padding:16px 16px 20px}
+  .cinematic-copy .kicker{font-size:10px}
+  .cinematic-copy h3{font-size:clamp(26px,7vw,34px);line-height:1.05}
+  .cinematic-copy p{font-size:13px;line-height:1.5;margin:0 0 13px}
+  .cinematic-price{padding-top:11px}
+  .cinematic-price strong{font-size:22px}
+  .cinematic-actions{margin-top:12px;padding-top:10px;gap:10px}
+  .cinematic-actions button{flex:1;justify-content:center;padding:6px 8px;border:1px solid var(--sand);color:var(--burgundy);font-size:12px}
+  .cinematic-actions button:first-child{border-color:var(--burgundy)}
+  .product-detail-dialog{width:calc(100vw - 14px);max-height:calc(100dvh - 14px);overscroll-behavior:contain;border-radius:5px}
+  .product-detail-layout{min-height:0;grid-template-columns:1fr}
+  .product-detail-visual{height:clamp(205px,31dvh,275px);min-height:0}
+  .product-detail-visual .detail-product-image{width:30%;height:70%}
+  .product-detail-visual:before{width:58%}
+  .product-detail-copy{padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+  .product-detail-copy h2{font-size:clamp(36px,10vw,46px);margin:9px 0 11px}
+  .product-detail-copy .kicker{font-size:10px;line-height:1.5}
+  .product-detail-brand{margin:-4px 0 10px;font-size:10px}
+  .product-detail-notes{font-size:13px;line-height:1.55;margin-bottom:15px}
+  .product-detail-personal{margin-bottom:17px;padding:12px 13px}
+  .product-detail-personal p{font-size:15px}
+  .product-detail-price{font-size:29px;margin:13px 0 11px}
+  .product-detail-close{position:fixed;top:max(20px,env(safe-area-inset-top));right:max(20px,calc((100vw - (100vw - 14px))/2 + 14px));background:var(--ivory)}
+}
+@media(max-width:380px){
+  .finder-dialog.is-complete .finder{padding-right:12px;padding-left:12px}
+  .cinematic-visual{height:205px}
+  .cinematic-copy{padding-right:12px;padding-left:12px}
+  .cinematic-actions{gap:7px}
+  .cinematic-actions button{font-size:11px;padding-right:4px;padding-left:4px}
+}
+@media(prefers-reduced-motion:reduce){.recommendation-heading,.product-detail-personal{animation:none!important;transition:none!important}}
+
 /* Fotografías reales para la narrativa editorial */
 .story-photo-placeholder{gap:12px}
 .story-perfume-image{position:relative;z-index:1;display:block;width:34%;height:52%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 18px 16px #3927212b);}

@@ -180,13 +180,16 @@ function renderFinder() {
   const back = document.getElementById('finder-back');
   if (finderComplete) {
     progressLabel.textContent = 'TU SELECCIÓN'; progress.style.width = '100%'; back.disabled = false;
-    questionHost.innerHTML = renderRecommendations(); return;
+    questionHost.innerHTML = renderRecommendations();
+    dialog.scrollTop = 0;
+    return;
   }
   const question = questions[finderIndex];
   progressLabel.textContent = `PASO 0${finderIndex + 1} / 06`;
   progress.style.width = `${((finderIndex + 1) / questions.length) * 100}%`;
   back.disabled = finderIndex === 0;
   questionHost.innerHTML = `<div class="finder-question"><h3>${question.title}</h3><div class="finder-options">${question.options.map(([value,label]) => `<button type="button" data-answer="${value}" aria-pressed="${answers[question.key] === value}">${label}</button>`).join('')}</div></div>`;
+  dialog.scrollTop = 0;
 }
 questionHost.addEventListener('click', event => {
   const button = event.target.closest('[data-answer]');
@@ -250,20 +253,38 @@ function renderRecommendations() {
   }).filter(item => item.size && matches(item.product) && !item.avoided).sort((a,b) => b.score - a.score).slice(0,3);
   const cards = affordable.map(({product,size,matchingNotes}, index) => `<article class="recommendation cinematic-card" style="--card-index:${index};--card-delay:${index * .28}s">
     <div class="cinematic-visual">${productArtwork(product, 'cinematic-product-image')}<span class="cinematic-number">0${index + 1}</span><i class="cinematic-spark" aria-hidden="true"></i></div>
-    <div class="cinematic-copy"><span class="kicker">${product.categoryLabel.toUpperCase()}</span><h3>${product.name}</h3><p>${matchingNotes.length ? `Notas destacadas: ${matchingNotes.join(' · ')}` : `Notas: ${product.notes.join(' · ')}`}</p><div class="cinematic-price"><span>${size} ml</span><strong>${money(prices[size])}</strong></div><div class="cinematic-actions"><button type="button" data-recommendation-action="catalog" data-product-id="${product.id}">Ver perfume <span>↗</span></button><button type="button" data-recommendation-action="details" data-product-id="${product.id}">Ver más</button></div></div>
+    <div class="cinematic-copy"><span class="kicker">${product.categoryLabel.toUpperCase()}</span><h3>${product.name}</h3><p>${matchingNotes.length ? `Notas destacadas: ${matchingNotes.join(' · ')}` : `Notas: ${product.notes.join(' · ')}`}</p><div class="cinematic-price"><span>${size} ml</span><strong>${money(prices[size])}</strong></div><div class="cinematic-actions"><button type="button" data-recommendation-action="catalog" data-product-id="${product.id}">Ver perfume <span>↗</span></button><button type="button" data-recommendation-action="details" data-product-id="${product.id}" data-recommendation-size="${size}" data-matching-notes="${encodeURIComponent(matchingNotes.join(' · '))}">Ver detalle</button></div></div>
   </article>`).join('');
-  return `<div class="cinematic-results" aria-label="Perfumes recomendados">${cards || '<p class="cinematic-empty">No encontramos perfumes con esa combinación. Regresa y prueba otra selección.</p>'}</div>`;
+  return `<div class="recommendation-heading"><span class="kicker">FRANCIÉ · TU PERFIL OLFATIVO</span><h3>Una selección<br><em>para ti.</em></h3><p>${affordable.length ? `${affordable.length} fragancias elegidas para acompañar tu búsqueda.` : 'No encontramos coincidencias exactas. Puedes volver y probar otra combinación.'}</p></div><div class="cinematic-results" aria-label="Perfumes recomendados">${cards || '<p class="cinematic-empty">Regresa a tus respuestas para descubrir otras fragancias.</p>'}</div>`;
 }
 let detailProductId = '';
-function showProductDetails(productId) {
+function showProductDetails(productId, matchingNotes = null) {
   const product = products.find(item => item.id === productId);
   if (!product) return;
   detailProductId = productId;
   const dialog = document.getElementById('product-detail-dialog');
   dialog.setAttribute('aria-label', `Detalles de ${product.name}`);
-  document.getElementById('product-detail-category').textContent = product.categoryLabel;
+  const genderLabel = { hombre: 'Masculino', mujer: 'Femenino', unisex: 'Unisex' }[product.gender] || '';
+  const familyLabelsForProduct = (product.families || []).slice(0, 3);
+  document.getElementById('product-detail-category').textContent = [genderLabel, product.categoryLabel, ...familyLabelsForProduct].filter(Boolean).join(' · ');
   document.getElementById('product-detail-title').textContent = product.name;
+  const brand = document.getElementById('product-detail-brand');
+  brand.textContent = product.brand && product.brand !== 'No especificada' ? product.brand : '';
+  brand.hidden = !brand.textContent;
   document.getElementById('product-detail-notes').textContent = `Notas: ${product.notes.join(' · ')}`;
+  const personalPanel = document.getElementById('product-detail-personal');
+  personalPanel.hidden = matchingNotes === null;
+  if (matchingNotes !== null) {
+    const notes = matchingNotes ? decodeURIComponent(matchingNotes).split(' · ').filter(Boolean) : [];
+    document.getElementById('product-detail-match').textContent = notes.length
+      ? `Sus notas registradas coinciden con tu búsqueda: ${notes.join(' · ')}.`
+      : 'Esta fragancia quedó entre tus recomendaciones por el perfil, el género y el presupuesto que elegiste.';
+    const profileLabels = ['intention', 'avoid', 'occasion', 'intensity', 'budget'].map(key => {
+      const question = questions.find(item => item.key === key);
+      return question?.options.find(([value]) => value === answers[key])?.[1];
+    }).filter(Boolean);
+    document.getElementById('product-detail-profile').textContent = profileLabels.join(' · ');
+  }
   document.getElementById('product-detail-visual').innerHTML = productArtwork(product, 'detail-product-image');
   const currentSize = selectedSizes.get(productId) || 50;
   document.getElementById('detail-sizes').innerHTML = [30, 50, 100].map(size => `<button type="button" data-detail-size="${size}" aria-pressed="${currentSize === size}">${size} ml</button>`).join('');
@@ -292,7 +313,10 @@ function openCatalogProduct(productId) {
 questionHost.addEventListener('click', event => {
   const button = event.target.closest('[data-recommendation-action]');
   if (!button) return;
-  if (button.dataset.recommendationAction === 'details') showProductDetails(button.dataset.productId);
+  if (button.dataset.recommendationAction === 'details') {
+    selectedSizes.set(button.dataset.productId, Number(button.dataset.recommendationSize));
+    showProductDetails(button.dataset.productId, button.dataset.matchingNotes || '');
+  }
   else openCatalogProduct(button.dataset.productId);
 });
 document.getElementById('finder-close').addEventListener('click', () => document.getElementById('finder-dialog').close());
